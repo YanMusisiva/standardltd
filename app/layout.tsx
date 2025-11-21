@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Lora, Roboto } from "next/font/google";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -10,6 +10,19 @@ const geistSans = Geist({
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+});
+
+const loraSerif = Lora({
+  variable: "--font-lora-serif",
+  subsets: ["latin"],
+  weight: ["400", "700"], // poids facultatifs selon usage
+});
+
+const Robotofont = Roboto({
+  variable: "--font-roboto",
+
+  subsets: ["latin"],
+  weight: ["400", "700"], // poids facultatifs selon usage
 });
 
 export const metadata: Metadata = {
@@ -25,7 +38,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={` ${loraSerif.variable} ${Robotofont.variable} antialiased`}
       >
         {children}
       </body>
